@@ -3,7 +3,7 @@
   "h1": {
    "h": 1,
    "n": 2035,
-   "error_abs_p80": 3.844010905,
+   "error_abs_p80": 3.852089599,
    "anios_prueba": [
     2012,
     2024
@@ -11,23 +11,23 @@
    "mae": {
     "ingenuo": 3.024574137,
     "ridge": 2.976051234,
-    "boosting": 2.793960018,
-    "boosting_sin_emprendimiento": 2.761190311
+    "boosting": 2.794318425,
+    "boosting_sin_emprendimiento": 2.761191112
    },
    "mae_colombia": {
     "ingenuo": 3.093719652,
     "ridge": 3.054504633,
-    "boosting": 2.263188222,
+    "boosting": 2.27125421,
     "boosting_sin_emprendimiento": 2.410185393
    },
    "aporte_emprendimiento": {
-    "dif_mae": 0.032728423,
+    "dif_mae": 0.033087483,
     "ic95": [
-     -0.001803368,
-     0.065703495
+     -0.001237996,
+     0.065920659
     ]
    },
-   "cobertura_intervalo_80": 0.725683062,
+   "cobertura_intervalo_80": 0.726672436,
    "colombia": [
     {
      "T": 2012,
@@ -97,7 +97,7 @@
      "y": 9.592978284,
      "ingenuo": -1.094832289,
      "ridge": -3.213977102,
-     "boosting": 0.914166592
+     "boosting": 0.809308743
     },
     {
      "T": 2022,
@@ -125,7 +125,7 @@
   "h3": {
    "h": 3,
    "n": 1719,
-   "error_abs_p80": 3.147827582,
+   "error_abs_p80": 3.141520415,
    "anios_prueba": [
     2012,
     2022
@@ -133,8 +133,8 @@
    "mae": {
     "ingenuo": 2.329816281,
     "ridge": 2.213035291,
-    "boosting": 2.128831522,
-    "boosting_sin_emprendimiento": 2.156603614
+    "boosting": 2.128126893,
+    "boosting_sin_emprendimiento": 2.156369921
    },
    "mae_colombia": {
     "ingenuo": 2.175491191,
@@ -143,13 +143,13 @@
     "boosting_sin_emprendimiento": 1.805208991
    },
    "aporte_emprendimiento": {
-    "dif_mae": -0.027828742,
+    "dif_mae": -0.028292707,
     "ic95": [
-     -0.070262644,
-     0.014707496
+     -0.071653358,
+     0.01486093
     ]
    },
-   "cobertura_intervalo_80": 0.640968695,
+   "cobertura_intervalo_80": 0.641547734,
    "colombia": [
     {
      "T": 2012,
@@ -240,8 +240,8 @@
     2026
    ],
    "media": 1.286348502,
-   "bajo": -2.557662403,
-   "alto": 5.130359407,
+   "bajo": -2.565741097,
+   "alto": 5.138438101,
    "crec_poblacion_ultimo": 1.01451696
   },
   "h3": {
@@ -252,8 +252,8 @@
     2028
    ],
    "media": 0.516305841,
-   "bajo": -2.631521741,
-   "alto": 3.664133422,
+   "bajo": -2.625214574,
+   "alto": 3.657826256,
    "crec_poblacion_ultimo": 1.01451696
   }
  }
