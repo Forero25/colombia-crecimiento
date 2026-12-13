@@ -1,7 +1,7 @@
 """Indicadores del Banco Mundial (WDI y WGI) para todos los países, 1990 en adelante.
 
 API pública: https://api.worldbank.org/v2 (licencia CC BY 4.0).
-Escribe data/raw/banco_mundial.csv con columnas: iso3, pais, indicador, anio, valor.
+Escribe en data/raw: banco_mundial.csv (iso3, indicador, anio, valor), paises.csv e indicadores.csv.
 """
 import csv, json, os, sys, time, urllib.request
 
