@@ -2,9 +2,19 @@
 
 ¿Le ha ido bien a Colombia? Depende de con quién se compare. Este proyecto busca a los países que más se parecen a Colombia por su estructura económica, compara su crecimiento desde 2000, pregunta si la creación de empresas y startups lo anticipa y pronostica los próximos años con un modelo evaluado hacia adelante.
 
-- **Artículo:** [nicolasforero.pages.dev/escritos/colombia-gemelos](https://nicolasforero.pages.dev/escritos/colombia-gemelos/)
+- **Artículo:** [en español](https://nicolasforero.pages.dev/escritos/colombia-gemelos/) y [en inglés](https://nicolasforero.pages.dev/en/writing/colombia-twins/)
 - **App interactiva:** `app.py` (Shiny for Python), publicada en [Posit Connect Cloud](https://01a1f2ea-37bd-6494-2069-7cdcd16b6f1c.share.connect.posit.cloud/).
 - **Método y glosario:** [METODO.md](METODO.md)
+
+## Lo que encontré
+
+- **Gemelos:** con doce rasgos de 2015-2024 para 154 países, los gemelos estables de Colombia (entre los diez más cercanos en al menos el 75 % de 500 repeticiones) son Perú, Rusia, Ecuador, Brasil, Bolivia, Armenia, Jamaica y Kazajistán: economías de ingreso medio que dependen de materias primas, no Chile ni México.
+- **Crecimiento:** el PIB por persona de Colombia creció 2,2 % al año entre 2000 y 2025, más que la mediana de América Latina (1,8 %) y un poco menos que sus gemelos (2,4 %). Para su punto de partida creció 0,64 puntos por año más de lo que predice una regresión de convergencia entre 146 países.
+- **De dónde vino:** entre 1995 y 2023 la productividad total de los factores restó 0,22 puntos por año al producto por trabajador; el crecimiento vino del capital (+0,84) y del capital humano (+0,47). Entre 2010 y 2023 la productividad ya sumó +0,13.
+- **Empresas nuevas:** Colombia registra 2,06 empresas nuevas por cada 1.000 adultos (2015-2022), 19 % más de lo esperado para su ingreso, y 20,6 desarrolladores activos de GitHub por cada 1.000 habitantes. Pero en un panel de 145 países con efectos fijos de país y año, crear más empresas no anticipa crecer más (coeficiente +0,005, valor p 0,99).
+- **Pronóstico:** en la evaluación hacia adelante (2012-2024), el gradient boosting reduce 8 % el error del modelo ingenuo a un año, y quitarle las variables de emprendimiento no lo empeora. Para 2026 pronostica 1,3 % de crecimiento del PIB por persona, con un intervalo del 80 % de −2,6 % a 5,1 % que en la evaluación contuvo el valor real el 73 % de las veces.
+
+Las cifras salen de `resultados/*.json` y cambian cuando el Banco Mundial actualiza sus series.
 
 ## Arquitectura
 
