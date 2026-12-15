@@ -16,6 +16,22 @@ TABLAS = {
 }
 
 
+def filas(ruta: str, nombres: list[str]):
+    """Filas del CSV en el orden de `nombres`, buscadas por encabezado y no por posición.
+
+    Antes se tomaban las primeras columnas en orden: si una fuente cambiaba el orden o faltaba una columna (pwt.py
+    guarda solo las que trae el archivo de la PWT), los valores se corrían a la columna vecina sin ningún error."""
+    with open(ruta, newline="", encoding="utf-8") as f:
+        r = csv.reader(f)
+        encabezado = next(r)
+        faltan = [n for n in nombres if n not in encabezado]
+        if faltan:
+            raise SystemExit(f"{ruta}: faltan las columnas {faltan}")
+        idx = [encabezado.index(n) for n in nombres]
+        for fila in r:
+            yield [None if fila[i] == "" else fila[i] for i in idx]
+
+
 def conexion():
     return psycopg.connect(host=os.environ.get("PGHOST", "localhost"), port=os.environ.get("PGPORT", "5432"),
                            user=os.environ.get("PGUSER", "postgres"), password=os.environ.get("PGPASSWORD", ""),
@@ -31,12 +47,9 @@ def main():
                 continue
             cur.execute(f"DROP TABLE IF EXISTS {tabla} CASCADE; CREATE TABLE {tabla} ({cols})")
             nombres = [c.split()[0] for c in cols.split(", ")]
-            with open(ruta, newline="", encoding="utf-8") as f:
-                r = csv.reader(f)
-                next(r)
-                with cur.copy(f"COPY {tabla} ({', '.join(nombres)}) FROM STDIN") as cp:
-                    for fila in r:
-                        cp.write_row([None if v == "" else v for v in fila[:len(nombres)]])
+            with cur.copy(f"COPY {tabla} ({', '.join(nombres)}) FROM STDIN") as cp:
+                for fila in filas(ruta, nombres):
+                    cp.write_row(fila)
             cur.execute(f"SELECT count(*) FROM {tabla}")
             print(tabla, cur.fetchone()[0])
 
