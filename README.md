@@ -46,7 +46,7 @@ pip install -r requirements-pipeline.txt
 pytest -q
 ```
 
-La app: `pip install -r requirements.txt && shiny run app.py`, que lee `resultados/*.json` y `publicado/panel_resumido.csv` (ya vienen en el repositorio).
+La app: `pip install -r requirements.txt && shiny run app.py`, que lee `resultados/*.json` y `publicado/panel_resumido.csv` (ya vienen en el repositorio). `python tests/humo_app.py` la abre en un navegador sin pantalla, recorre sus pestañas y falla si alguna muestra un error o deja una gráfica sin dibujar; el flujo «App» lo repite cuando cambian la app o sus datos.
 
 ## Lo que este proyecto no hace
 
