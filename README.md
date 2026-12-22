@@ -39,7 +39,7 @@ docker compose up --build --abort-on-container-exit --exit-code-from pipeline
 
 Para no volver a descargar, baja `crudos.zip` del release [crudos](https://github.com/Forero25/colombia-crecimiento/releases/tag/crudos), descomprímelo dentro de `data/` (debe quedar `data/raw/`) y corre lo mismo con `DESCARGAR=0`. Los resultados quedan en `resultados/*.json` y `publicado/panel_resumido.csv`.
 
-Solo las pruebas de Python, sin base de datos (las de resultados se saltan si no existe `resultados/`):
+Solo las pruebas de Python, sin base de datos (las de resultados se saltan si no existe `resultados/`). El flujo «Pruebas» las corre en cada cambio de código, aunque alguna fuente de datos no responda:
 
 ```sh
 pip install -r requirements-pipeline.txt

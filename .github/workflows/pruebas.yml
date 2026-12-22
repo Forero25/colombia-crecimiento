@@ -1,0 +1,22 @@
+name: Pruebas
+# Corre las pruebas de Python en cada cambio de código, sin descargar nada ni levantar PostgreSQL. El flujo «Pipeline»
+# también las corre, pero al final y solo si todas las descargas responden: el 19-dic-2026 datos.gov.co devolvió 503
+# al RUES y las pruebas del cambio nunca llegaron a correr.
+on:
+  push:
+    branches: [main]
+    paths: ["ingesta/**", "analisis/**", "tests/**", "app.py", "requirements-pipeline.txt", ".github/workflows/pruebas.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-pipeline.txt
+      - run: pytest -q -W ignore
