@@ -24,8 +24,11 @@ def _panel_sintetico(efecto, n=80, T=20, semilla=1):
     for i in range(n):
         nivel = rng.normal(0, 1)
         dens = np.exp(rng.normal(1, 0.3, T))
+        # ingreso con nivel y tendencia propios de cada país: si fuera igual para todos, log_y sería colineal con los
+        # efectos fijos de año y su coeficiente no estaría determinado (statsmodels avisaba SingularMatrixWarning)
+        log_y = 9 + rng.normal(0, 0.5) + rng.normal(0.01, 0.01) * np.arange(T) + rng.normal(0, 0.02, T)
         for t in range(T):
-            filas.append({"iso3": f"P{i}", "anio": 2000 + t, "densidad_empresas": dens[t], "pib_pc_ppa": np.exp(9 + 0.01 * t),
+            filas.append({"iso3": f"P{i}", "anio": 2000 + t, "densidad_empresas": dens[t], "pib_pc_ppa": np.exp(log_y[t]),
                           "inversion_pib": 20.0, "crec_pib_pc": nivel + rng.normal(0, 1)})
     d = pd.DataFrame(filas).sort_values(["iso3", "anio"])
     # el crecimiento de t+1 depende de la densidad de t
