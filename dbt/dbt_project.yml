@@ -12,3 +12,8 @@ models:
     marts:
       +schema: marts
       +materialized: table
+# Las filas que rompen una prueba quedan en el esquema auditoria; si dbt falla, correr.sh las imprime.
+data_tests:
+  crecimiento:
+    +store_failures: true
+    +schema: auditoria

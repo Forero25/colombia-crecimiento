@@ -8,6 +8,11 @@ if [ "${DESCARGAR:-1}" = "1" ]; then
   python ingesta/rues.py
 fi
 python ingesta/cargar.py
-cd dbt && dbt build --profiles-dir . && cd ..
+# En subshell: con `cd dbt && dbt build && cd ..`, set -e no se activa si dbt falla (el fallo queda en medio de una
+# lista &&), el script seguía en dbt/ y moría después con un ModuleNotFoundError que escondía la causa real.
+if ! (cd dbt && dbt build --profiles-dir .); then
+  python ingesta/fallas_dbt.py || true
+  exit 1
+fi
 python -W ignore -m analisis.correr
 pytest -q -W ignore
