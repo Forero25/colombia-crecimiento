@@ -6,7 +6,7 @@
 
 - **Ingesta (Python):** Banco Mundial (WDI y WGI), Penn World Table 11.0, RUES en datos.gov.co y GitHub Innovation Graph.
 - **Base de datos:** PostgreSQL en un contenedor. Los datos crudos van al esquema `raw`.
-- **Transformación (dbt):** modelos `staging` y `marts` con pruebas de unicidad, nulos y rangos plausibles. Las pruebas encontraron, por ejemplo, que Islas Caimán registra más de 200 empresas nuevas por cada 1.000 adultos: son sociedades de papel de un centro financiero offshore. Por eso el universo de análisis son los países con más de un millón de habitantes.
+- **Transformación (dbt):** modelos `staging` y `marts` con pruebas de unicidad, nulos y rangos plausibles. Las pruebas encontraron, por ejemplo, que Islas Caimán registra más de 200 empresas nuevas por cada 1.000 adultos: son sociedades de papel de un centro financiero offshore. Por eso el universo de análisis son los países con más de un millón de habitantes. En diciembre de 2026 la prueba de rango de la inversión encontró a Yibuti con una formación bruta de capital de −63 % del PIB en 2019 y −20,5 % en 2021, dentro de una serie negativa en varios años: solo la variación de existencias puede restar, y no a esa escala. Su serie de inversión completa queda fuera (`dbt/seeds/exclusiones.csv`); el país sigue en el resto de los análisis.
 - **Orquestación:** Docker Compose levanta PostgreSQL y corre todo el pipeline. GitHub Actions lo ejecuta cada mes.
 - **Análisis (Python):** scikit-learn y statsmodels. Los resultados quedan en `resultados/`, y esta app los lee.
 

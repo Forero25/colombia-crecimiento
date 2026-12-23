@@ -1,0 +1,14 @@
+version: 2
+seeds:
+  - name: exclusiones
+    description: >
+      Series del Banco Mundial que se dejan fuera porque son un problema de medición y no un dato (país e
+      indicador completos, con el motivo). Cada entrada sale de una prueba de dbt que falló; antes de agregar una,
+      revisar la serie, no solo el año que rompió la prueba.
+    config:
+      column_types: {iso3: text, indicador: text, motivo: text}
+    tests:
+      - combinacion_unica: {arguments: {columns: [iso3, indicador]}}
+    columns:
+      - name: motivo
+        tests: [not_null]
