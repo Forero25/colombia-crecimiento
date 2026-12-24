@@ -52,14 +52,29 @@ def test_sin_fuga_de_informacion_en_el_objetivo():
     assert x.loc[x.anio == 2002, "y"].iloc[0] == 4 and x.loc[x.anio == 2002, "crec_l0"].iloc[0] == 3
 
 
+def _json(nombre):
+    with open(os.path.join(RES, f"{nombre}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
 @pytest.mark.skipif(not os.path.exists(os.path.join(RES, "pronostico.json")), reason="sin resultados")
 def test_resultados_coherentes():
-    pr = json.load(open(os.path.join(RES, "pronostico.json")))
+    pr, g, e = (_json(n) for n in ("pronostico", "gemelos", "emprendimiento"))
     for h in ("h1", "h3"):
         mae = pr["evaluacion"][h]["mae"]
         assert mae["boosting"] < mae["ingenuo"], "el modelo debe superar al ingenuo para justificarse"
-    g = json.load(open(os.path.join(RES, "gemelos.json")))
     assert len(g["gemelos_estables"]) >= 5
-    e = json.load(open(os.path.join(RES, "emprendimiento.json")))
     for v in e["rues"]["validacion"]:
         assert abs(v["diferencia_pct"]) < 6, "el RUES agregado debe cuadrar con Confecámaras"
+
+
+def test_guardar_es_atomico_y_en_utf8(tmp_path):
+    from analisis.datos import guardar
+    guardar("r", {"pais": "Perú", "x": np.float64(0.1234567891234), "n": np.int64(3), "nada": float("nan")}, res=str(tmp_path))
+    texto = (tmp_path / "r.json").read_bytes().decode("utf-8")
+    assert json.loads(texto) == {"pais": "Perú", "x": 0.123456789, "n": 3, "nada": None}
+    # un infinito no es JSON válido: falla, pero el archivo anterior queda entero y no queda el temporal
+    with pytest.raises(ValueError):
+        guardar("r", {"pais": "Chile", "x": float("inf")}, res=str(tmp_path))
+    assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["pais"] == "Perú"
+    assert [p.name for p in tmp_path.iterdir()] == ["r.json"]

@@ -45,6 +45,18 @@ def _limpio(o, d=9):
     return o
 
 
-def guardar(nombre, obj):
-    os.makedirs(RES, exist_ok=True)
-    json.dump(_limpio(obj), open(f"{RES}/{nombre}.json", "w"), ensure_ascii=False, indent=1, allow_nan=False)
+def guardar(nombre, obj, res=RES):
+    """Escribe resultados/<nombre>.json en UTF-8 y de forma atómica.
+
+    _limpio convierte NaN en null, pero un infinito pasa y allow_nan=False lo rechaza a mitad del volcado: antes eso
+    dejaba el JSON publicado truncado. Ahora se escribe a un .parcial que solo reemplaza al anterior si salió completo.
+    """
+    os.makedirs(res, exist_ok=True)
+    destino, parcial = f"{res}/{nombre}.json", f"{res}/{nombre}.json.parcial"
+    try:
+        with open(parcial, "w", encoding="utf-8") as f:
+            json.dump(_limpio(obj), f, ensure_ascii=False, indent=1, allow_nan=False)
+        os.replace(parcial, destino)
+    finally:
+        if os.path.exists(parcial):
+            os.remove(parcial)
