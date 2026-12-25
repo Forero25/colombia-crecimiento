@@ -1,5 +1,8 @@
 psycopg[binary]>=3.1,<4
 dbt-postgres>=1.8,<2
+# dbt-postgres pide dbt-core>=1.8.0rc1 y esa cota habilita prelanzamientos en pip: sin este tope se instalaba
+# dbt-core 1.13.0b1 (beta). Se queda en la serie estable 1.12; subirlo es una decisión explícita.
+dbt-core>=1.8,<1.13
 pandas>=2.2,<4
 numpy>=1.26,<3
 scikit-learn>=1.5,<2
