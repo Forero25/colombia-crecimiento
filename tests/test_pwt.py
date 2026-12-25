@@ -1,6 +1,7 @@
 """Pruebas de la descarga de la Penn World Table (ingesta/pwt.py) con archivos .dta sintéticos, sin red."""
 import io
 import sys
+import zipfile
 from pathlib import Path
 
 import pandas as pd
@@ -79,3 +80,59 @@ def test_se_recupera_tras_un_corte(monkeypatch):
     monkeypatch.setattr(pwt.urllib.request, "urlopen", urlopen)
     monkeypatch.setattr(pwt.time, "sleep", lambda s: None)
     assert pwt.pedir() == b"contenido"
+
+
+def _zip(csv: bytes, ruta=pwt.RUTA_RESPALDO):
+    """Bytes de un crudos.zip sintético con un solo archivo."""
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr(ruta, csv)
+    return b.getvalue()
+
+
+def _csv(**cambios):
+    df = pd.read_stata(io.BytesIO(_dta(**cambios)))
+    return df.to_csv(index=False).encode("utf-8")
+
+
+def _sin_red():
+    raise SystemExit("No se pudo leer https://dataverse.nl/api/access/datafile/554030")
+
+
+def test_si_dataverse_no_responde_usa_la_copia_del_release(tmp_path, capsys):
+    pwt.main(destino=str(tmp_path), pedir=_sin_red, respaldo=lambda: _zip(_csv()))
+    df = pd.read_csv(tmp_path / "pwt110.csv")
+    assert list(df.columns) == pwt.COLS and len(df) == 2
+    assert "release" in capsys.readouterr().err
+
+
+def test_la_copia_del_release_se_revisa_igual(tmp_path):
+    with pytest.raises(SystemExit, match="labsh"):
+        pwt.main(destino=str(tmp_path), pedir=_sin_red, respaldo=lambda: _zip(_csv(labsh=None)))
+    with pytest.raises(SystemExit, match="COL"):
+        pwt.leer_respaldo(_zip(_csv(countrycode=["MEX", "CHN"])))
+    assert not (tmp_path / "pwt110.csv").exists()
+
+
+def test_un_zip_sin_la_tabla_detiene_la_ingesta():
+    with pytest.raises(SystemExit, match="pwt110.csv"):
+        pwt.leer_respaldo(_zip(b"x", ruta="raw/otro.csv"))
+    with pytest.raises(SystemExit, match="pwt110.csv"):
+        pwt.leer_respaldo(b"<html>Not Found</html>")
+
+
+def test_con_dataverse_disponible_no_toca_el_release(tmp_path):
+    def no_llamar():
+        raise AssertionError("no debía pedir el release")
+    pwt.main(destino=str(tmp_path), pedir=lambda: _dta(), respaldo=no_llamar)
+    assert (tmp_path / "pwt110.csv").exists()
+
+
+def test_la_copia_real_del_release_pasa_las_revisiones():
+    """Con red: baja crudos.zip del release y comprueba que la copia de respaldo sirve. Sin red, se salta."""
+    try:
+        contenido = pwt.pedir(pwt.RESPALDO, intentos=1)
+    except SystemExit:
+        pytest.skip("sin acceso al release")
+    df = pwt.leer_respaldo(contenido)
+    assert (df["countrycode"] == "COL").sum() > 0 and df["year"].min() == 1950
