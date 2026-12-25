@@ -69,11 +69,15 @@ def test_respuesta_inesperada_detiene_la_descarga(monkeypatch):
 def test_main_escribe_los_tres_archivos(monkeypatch, tmp_path):
     monkeypatch.setattr(bm, "INDICADORES", {"NY.GDP.MKTP.KD.ZG": (2, "Crecimiento del PIB (%)"), "GE.EST": (3, "Efectividad del gobierno")})
     monkeypatch.setattr(bm, "paises", lambda: [{"iso3": "COL", "iso2": "CO", "pais": "Colombia", "region": "LAC",
-                                               "ingreso": "UMC", "lat": "4.6", "lon": "-74.1"}])
+                                               "ingreso": "UMC", "lat": "4.6", "lon": "-74.1"},
+                                              {"iso3": "CIV", "iso2": "CI", "pais": "Côte d'Ivoire", "region": "SSF",
+                                               "ingreso": "LMC", "lat": "5.3", "lon": "-4.0"}])
     monkeypatch.setattr(bm, "indicador", lambda cod, fuente: [("COL", cod, 2020, 1.0)])
     bm.main(str(tmp_path))
-    assert (tmp_path / "banco_mundial.csv").read_text().splitlines() == [
+    assert (tmp_path / "banco_mundial.csv").read_text(encoding="utf-8").splitlines() == [
         "iso3,indicador,anio,valor", "COL,NY.GDP.MKTP.KD.ZG,2020,1.0", "COL,GE.EST,2020,1.0"]
-    assert (tmp_path / "indicadores.csv").read_text().splitlines()[1:] == [
+    assert (tmp_path / "indicadores.csv").read_text(encoding="utf-8").splitlines()[1:] == [
         "NY.GDP.MKTP.KD.ZG,WDI,Crecimiento del PIB (%)", "GE.EST,WGI,Efectividad del gobierno"]
-    assert (tmp_path / "paises.csv").read_text().splitlines()[0] == "iso3,iso2,pais,region,ingreso,lat,lon"
+    assert (tmp_path / "paises.csv").read_text(encoding="utf-8").splitlines()[0] == "iso3,iso2,pais,region,ingreso,lat,lon"
+    # paises.csv en UTF-8, el que espera ingesta/cargar.py, sea cual sea la codificación del sistema
+    assert "CIV,CI,Côte d'Ivoire,SSF".encode("utf-8") in (tmp_path / "paises.csv").read_bytes()

@@ -82,19 +82,20 @@ def indicador(codigo, fuente, desde=1990, hasta=2026):
 
 
 def main(destino="data/raw"):
+    # En UTF-8 explícito: ingesta/cargar.py los lee así, y hay nombres de países con tildes (Côte d'Ivoire, Curaçao).
     os.makedirs(destino, exist_ok=True)
     ps = paises()
-    with open(f"{destino}/paises.csv", "w", newline="") as f:
+    with open(f"{destino}/paises.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(ps[0]))
         w.writeheader(); w.writerows(ps)
-    with open(f"{destino}/banco_mundial.csv", "w", newline="") as f:
+    with open(f"{destino}/banco_mundial.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["iso3", "indicador", "anio", "valor"])
         for cod, (fuente, desc) in INDICADORES.items():
             filas = indicador(cod, fuente)
             w.writerows(filas)
             print(f"{cod:22s} {len(filas):6d} filas  {desc}")
-    with open(f"{destino}/indicadores.csv", "w", newline="") as f:
+    with open(f"{destino}/indicadores.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["indicador", "fuente", "descripcion"])
         for cod, (fuente, desc) in INDICADORES.items():
