@@ -10,4 +10,6 @@ COPY analisis/ analisis/
 COPY tests/ tests/
 COPY entradas/ entradas/
 COPY correr.sh .
+# tests/test_readme.py compara las cifras de README.md con los resultados recién calculados.
+COPY README.md .
 CMD ["sh", "correr.sh"]

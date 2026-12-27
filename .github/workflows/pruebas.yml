@@ -5,7 +5,7 @@ name: Pruebas
 on:
   push:
     branches: [main]
-    paths: ["ingesta/**", "analisis/**", "tests/**", "app.py", "requirements-pipeline.txt", ".github/workflows/pruebas.yml"]
+    paths: ["ingesta/**", "analisis/**", "tests/**", "app.py", "README.md", "requirements-pipeline.txt", ".github/workflows/pruebas.yml"]
   pull_request:
   workflow_dispatch:
 permissions:
